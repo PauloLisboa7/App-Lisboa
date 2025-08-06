@@ -10,6 +10,7 @@ from services.crypto_client import CoinGeckoAPIClient
 from models.types import CryptoData
 import webbrowser
 from utils.styles import ModernStyle, apply_modern_theme
+from ui.chart_view import ChartView
 
 
 class CryptoApp:
@@ -153,6 +154,11 @@ class CryptoApp:
         self.top_tree.configure(yscrollcommand=top_scrollbar.set)
         
         self.top_tree.bind('<Double-Button-1>', self.load_top_crypto)
+        
+        # Chart tab
+        chart_frame = ttk.Frame(self.notebook, padding="10")
+        self.notebook.add(chart_frame, text="Gráficos")
+        self.chart_view = ChartView(chart_frame)
         
         # Status bar
         self.status_var = tk.StringVar()
